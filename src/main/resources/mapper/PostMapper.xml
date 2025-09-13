@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myblog.backend.mapper.PostMapper">
+
+    <resultMap id="post" type="post">
+        <id property="id" column="id"/>
+    </resultMap>
+
+    <select id="findAll" resultType="post" resultMap="post">
+        select
+            id, author_id, title, content, create_time
+        from
+            t_post
+        order by
+            create_time desc
+    </select>
+
+    <select id="findByAuthorId" resultType="post" resultMap="post">
+        select
+            id, author_id, title, content, create_time
+        from
+            t_post
+        where
+            author_id = #{authorId}
+    </select>
+
+    <select id="findById" resultType="post" resultMap="post">
+        select
+            id, author_id, title, content, create_time
+        from
+            t_post
+        where
+            id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="post" useGeneratedKeys="true" keyProperty="id">
+        insert into
+            t_post(author_id, title, content)
+        values
+            (#{authorId}, #{title}, #{content})
+    </insert>
+
+    <delete id="delete" parameterType="post">
+        delete from
+            t_post
+        where
+            id = #{id}
+    </delete>
+</mapper>
